@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed - Hedera NFT Land Investment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: 'hsl(35 25% 97%)',
+                        foreground: 'hsl(25 40% 15%)',
+                        card: 'hsl(35 30% 98%)',
+                        'card-foreground': 'hsl(25 40% 15%)',
+                        primary: 'hsl(14 88% 48%)',
+                        'primary-foreground': 'hsl(35 25% 97%)',
+                        secondary: 'hsl(45 95% 55%)',
+                        'secondary-foreground': 'hsl(25 40% 15%)',
+                        muted: 'hsl(35 20% 90%)',
+                        'muted-foreground': 'hsl(25 15% 45%)',
+                        accent: 'hsl(0 70% 50%)',
+                        'accent-foreground': 'hsl(35 25% 97%)',
+                        destructive: 'hsl(0 84% 60%)',
+                        'destructive-foreground': 'hsl(0 0% 100%)',
+                        border: 'hsl(35 25% 85%)',
+                        input: 'hsl(35 25% 85%)',
+                        ring: 'hsl(14 88% 48%)',
+                    },
+                    borderRadius: {
+                        'radius': '0.75rem',
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 50px -12px hsl(14 88% 48% / 0.2)',
+                        'card': '0 4px 20px -2px hsl(25 40% 15% / 0.1)',
+                        'glow': '0 0 40px hsl(25 85% 55% / 0.3)',
+                    },
+                    transitionProperty: {
+                        'smooth': 'all',
+                    },
+                    transitionTimingFunction: {
+                        'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
+                    },
+                    transitionDuration: {
+                        'smooth': '300ms',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --background: 35 25% 97%;
+            --foreground: 25 40% 15%;
+            --primary: 14 88% 48%;
+            --primary-glow: 25 85% 55%;
+            --secondary: 45 95% 55%;
+            --muted: 35 20% 90%;
+            --muted-foreground: 25 15% 45%;
+            --card: 35 30% 98%;
+            --border: 35 25% 85%;
+            --radius: 0.75rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, hsl(14 88% 48%), hsl(25 85% 55%));
+        }
+        .gradient-card {
+            background: linear-gradient(145deg, hsl(35 30% 98%), hsl(35 25% 95%));
+        }
+        .gradient-accent {
+            background: linear-gradient(135deg, hsl(45 95% 55%), hsl(38 92% 60%));
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+        }
+
+        .gradient-card {
+            background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card) / 0.95));
+        }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px -12px hsl(var(--primary) / 0.25);
+        }
+
+        .image-hover {
+            transition: transform 0.7s ease;
+        }
+
+        .card-hover:hover .image-hover {
+            transform: scale(1.1);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+
+        .modal-open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .success-rate-bar {
+            transition: width 1s ease;
+        }
+
+        .card-hover {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px -12px hsl(var(--primary) / 0.25);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease-out;
+        }
+
+        .modal-open .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .wallet-connected {
+            border: 2px solid #10B981;
+            background-color: #10B98110;
+        }
+
+        .nft-preview {
+            border: 2px dashed hsl(var(--primary) / 0.3);
+            background: linear-gradient(45deg, hsl(var(--primary) / 0.05), hsl(var(--secondary) / 0.05));
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background">
+    <!-- Wallet Connection Banner -->
+    <div id="wallet-banner" class="bg-gradient-to-r from-orange-50 to-amber-50 border-b border-orange-200 py-4 px-4 fade-in">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-primary rounded-full flex items-center justify-center">
+                    <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-orange-800">Ready to Invest in African Land?</h3>
+                    <p class="text-orange-600 text-sm">Connect your Hedera wallet to purchase NFT land shares</p>
+                </div>
+            </div>
+            <button id="connect-wallet-btn" class="gradient-primary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+                <span>Connect Wallet</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Wallet Info (Hidden by default) -->
+    <div id="wallet-info" class="bg-gradient-to-r from-green-50 to-emerald-50 border-b border-green-200 py-4 px-4 hidden fade-in">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-green-800">Wallet Connected</h3>
+                        <p class="text-green-600 text-sm">You're ready to invest in African land NFTs</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 text-sm">
+                    <div class="bg-white rounded-lg px-3 py-2 border border-green-200">
+                        <span class="text-green-700 font-medium">Account ID:</span>
+                        <span id="account-id" class="font-mono text-green-900 ml-2">0.0.123456</span>
+                    </div>
+                    <div class="bg-white rounded-lg px-3 py-2 border border-green-200">
+                        <span class="text-green-700 font-medium">Balance:</span>
+                        <span id="account-balance" class="font-mono text-green-900 ml-2">1,250.75 HBAR</span>
+                    </div>
+                </div>
+            </div>
+            <button id="disconnect-wallet-btn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Disconnect</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: url('hero-land.jpg');">
+            <!-- Placeholder for hero image - in a real implementation, you would use an actual image -->
+            <div class="w-full h-full bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
+        </div>
+        
+        <div class="relative z-10 container mx-auto px-4 text-center space-y-8">
+            <div class="space-y-4 fade-in">
+                <div class="inline-flex items-center px-6 py-2 text-base bg-primary/10 border border-primary/20 text-primary rounded-full mb-4">
+                    <i data-lucide="sparkles" class="w-4 h-4 mr-2"></i>
+                    NFT-Powered Land Investment
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
+                    <span class="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">Seed</span>
+                    <br>
+                    <span class="gradient-hero-text">Invest in Land</span>
+                </h1>
+                <img src="logo.png" alt="Seed AfriLandShare Logo" class="w-32 h-32 mx-auto mb-4">
+                <p class="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
+                    Democratizing land ownership through blockchain technology. 
+                    Buy fractional NFT shares in premium agricultural and commercial properties.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in">
+                <a href="#investment-grid" class="min-w-[200px] px-8 py-4 gradient-hero-bg text-white rounded-full font-semibold flex items-center justify-center hover:opacity-90 transition-opacity">
+                    Explore Opportunities
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+                <button class="min-w-[200px] px-8 py-4 border-2 border-foreground/20 text-foreground rounded-full font-semibold backdrop-blur-sm bg-background/50 hover:bg-foreground/5 transition-colors">
+                    Learn More
+                </button>
+            </div>
+
+            <!-- <div class="grid grid-cols-3 gap-8 max-w-3xl mx-auto pt-8 fade-in">
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-primary">$127M+</div>
+                    <div class="text-sm text-muted-foreground">Total Investment</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-secondary">18.5%</div>
+                    <div class="text-sm text-muted-foreground">Avg. Returns</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-primary">12K+</div>
+                    <div class="text-sm text-muted-foreground">Investors</div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gradient-to-b from-background to-muted/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-4xl md:text-5xl font-bold">Why Invest With Us</h2>
+                <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                    Combining traditional land investment with modern blockchain technology
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="p-8 rounded-xl bg-card border border-border/50 card-hover space-y-4">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">High Returns</h3>
+                    <p class="text-muted-foreground">
+                        Average annual returns of 18.5% across our diversified portfolio of premium land investments.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-xl bg-card border border-border/50 card-hover space-y-4">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i data-lucide="shield" class="w-7 h-7 text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Secure & Transparent</h3>
+                    <p class="text-muted-foreground">
+                        Blockchain-verified ownership and smart contracts ensure complete transparency and security.
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-xl bg-card border border-border/50 card-hover space-y-4">
+                    <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-7 h-7 text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">NFT Ownership</h3>
+                    <p class="text-muted-foreground">
+                        Own fractional shares as NFTs - tradeable, divisible, and representing real land value.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Main Content -->
+    <div class="container mx-auto p-8">
+        <!-- Header -->
+        <header class="text-center mb-12 fade-in">
+            <p class="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                Invest in Africa's most promising agricultural and eco-tourism properties through 
+                fractional NFT ownership on the Hedera network. Secure, transparent, and accessible to everyone.
+            </p>
+        </header>
+
+        <!-- Stats Section -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto mb-16 fade-in">
+            <div class="gradient-card rounded-2xl p-6 text-center border border-border/50 card-hover">
+                <div class="text-3xl font-bold text-primary mb-2">$89M+</div>
+                <div class="text-muted-foreground">Total Investment</div>
+            </div>
+            <div class="gradient-card rounded-2xl p-6 text-center border border-border/50 card-hover">
+                <div class="text-3xl font-bold text-secondary mb-2">22.3%</div>
+                <div class="text-muted-foreground">Avg. Returns</div>
+            </div>
+            <div class="gradient-card rounded-2xl p-6 text-center border border-border/50 card-hover">
+                <div class="text-3xl font-bold text-primary mb-2">8.5K+</div>
+                <div class="text-muted-foreground">Investors</div>
+            </div>
+            <div class="gradient-card rounded-2xl p-6 text-center border border-border/50 card-hover">
+                <div class="text-3xl font-bold text-secondary mb-2">14</div>
+                <div class="text-muted-foreground">African Nations</div>
+            </div>
+        </div>
+
+        <!-- Investment Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto" id="investment-grid">
+            <!-- Investment cards will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Wallet Connection Modal -->
+    <div id="wallet-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeWalletModal()"></div>
+        <div class="modal-content bg-card rounded-2xl max-w-md w-full p-6 relative border border-border/50">
+            <div class="text-center space-y-6">
+                <div class="w-16 h-16 mx-auto bg-gradient-primary rounded-2xl flex items-center justify-center">
+                    <i data-lucide="wallet" class="w-8 h-8 text-white"></i>
+                </div>
+                
+                <div>
+                    <h2 class="text-2xl font-bold text-foreground mb-2">Connect Your Wallet</h2>
+                    <p class="text-muted-foreground">Choose a wallet to connect and start investing in African land NFTs</p>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="connectWallet('hashpack')" class="w-full p-4 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-semibold text-foreground group-hover:text-primary">HashPack Wallet</div>
+                                <div class="text-sm text-muted-foreground">Recommended</div>
+                            </div>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-muted-foreground group-hover:text-primary"></i>
+                    </button>
+
+                    <button onclick="connectWallet('demo')" class="w-full p-4 border-2 border-border rounded-xl hover:border-primary hover:bg-primary/5 transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                <i data-lucide="user" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-semibold text-foreground group-hover:text-primary">Demo Wallet</div>
+                                <div class="text-sm text-muted-foreground">Try without real wallet</div>
+                            </div>
+                        </div>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-muted-foreground group-hover:text-primary"></i>
+                    </button>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">
+                    <p>🔒 Your wallet connection is secure. We never access your private keys.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Detail Modal -->
+    <div id="investment-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal()"></div>
+        <div class="modal-content bg-card rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative border border-border/50">
+            <!-- Modal content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- NFT Purchase Modal -->
+    <div id="purchase-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closePurchaseModal()"></div>
+        <div class="modal-content bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative border border-border/50">
+            <!-- Purchase modal content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Investment data
+        const africanInvestments = [
+            {
+                id: "1",
+                name: "Serengeti Plains Agriculture",
+                location: "Northern Tanzania",
+                coordinates: "2.1540° S, 34.6857° E",
+                expectedIncome: "$38K/year",
+                investmentAmount: "$180K",
+                successRate: 92,
+                imageUrl: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80",
+                description: "1,200 acres of fertile savannah land perfect for maize, sunflower, and sustainable livestock farming. Located near the Serengeti ecosystem with rich volcanic soil and reliable rainfall patterns. Ideal for eco-tourism integration.",
+                nftSupply: 1000,
+                nftPrice: 180,
+                nftSymbol: "SERENGETI",
+                nftName: "Serengeti Plains Share"
+            },
+            {
+                id: "2",
+                name: "Mount Kenya Coffee Estate",
+                location: "Central Kenya",
+                coordinates: "0.1769° S, 37.9083° E",
+                expectedIncome: "$75K/year",
+                investmentAmount: "$320K",
+                successRate: 95,
+                imageUrl: "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=800&q=80",
+                description: "150-acre specialty coffee plantation on the fertile slopes of Mount Kenya. Produces premium Arabica beans for export markets. Established relationships with European and American specialty coffee buyers.",
+                nftSupply: 1600,
+                nftPrice: 200,
+                nftSymbol: "KENYACOFFEE",
+                nftName: "Mount Kenya Coffee Share"
+            },
+            {
+                id: "3",
+                name: "Sahara Solar Farm",
+                location: "Southern Algeria",
+                coordinates: "26.4837° N, 2.6833° E",
+                expectedIncome: "$120K/year",
+                investmentAmount: "$550K",
+                successRate: 96,
+                imageUrl: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80",
+                description: "200-acre solar energy facility in the Sahara Desert with 20-year power purchase agreements. High solar irradiation levels ensure maximum energy production. Strategic location near transmission infrastructure to European markets.",
+                nftSupply: 2750,
+                nftPrice: 200,
+                nftSymbol: "SAHARASOLAR",
+                nftName: "Sahara Solar Share"
+            }
+        ];
+
+        // Global state
+        let walletConnected = false;
+        let userAccountId = null;
+        let userBalance = 1250.75; // Starting balance for demo
+        let currentInvestment = null;
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            renderInvestmentCards();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('connect-wallet-btn').addEventListener('click', openWalletModal);
+            document.getElementById('disconnect-wallet-btn').addEventListener('click', disconnectWallet);
+        }
+
+        // Open wallet connection modal
+        function openWalletModal() {
+            const modal = document.getElementById('wallet-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('modal-open');
+            }, 10);
+        }
+
+        // Close wallet modal
+        function closeWalletModal() {
+            const modal = document.getElementById('wallet-modal');
+            modal.classList.remove('modal-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Connect wallet (simulated)
+        function connectWallet(walletType) {
+            closeWalletModal();
+            
+            if (walletType === 'demo') {
+                // Demo wallet connection
+                userAccountId = '0.0.' + Math.floor(1000000 + Math.random() * 9000000);
+                walletConnected = true;
+                
+                // Update UI
+                document.getElementById('wallet-banner').classList.add('hidden');
+                document.getElementById('wallet-info').classList.remove('hidden');
+                document.getElementById('account-id').textContent = userAccountId;
+                document.getElementById('account-balance').textContent = userBalance.toLocaleString() + ' HBAR';
+                
+                // Show success notification
+                showNotification('Wallet connected successfully!', 'success');
+                
+            } else if (walletType === 'hashpack') {
+                // In a real implementation, this would connect to HashPack
+                showNotification('Please install HashPack wallet extension to connect.', 'info');
+                return;
+            }
+            
+            lucide.createIcons();
+        }
+
+        // Disconnect wallet
+        function disconnectWallet() {
+            walletConnected = false;
+            userAccountId = null;
+            
+            document.getElementById('wallet-banner').classList.remove('hidden');
+            document.getElementById('wallet-info').classList.add('hidden');
+            
+            showNotification('Wallet disconnected', 'info');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-xl border transform transition-all duration-300 fade-in ${
+                type === 'success' ? 'bg-green-50 border-green-200 text-green-800' :
+                type === 'error' ? 'bg-red-50 border-red-200 text-red-800' :
+                'bg-blue-50 border-blue-200 text-blue-800'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="${
+                        type === 'success' ? 'check-circle' :
+                        type === 'error' ? 'alert-circle' : 'info'
+                    }" class="w-5 h-5"></i>
+                    <span class="font-medium">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            lucide.createIcons();
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Render investment cards
+        function renderInvestmentCards() {
+            const grid = document.getElementById('investment-grid');
+            grid.innerHTML = '';
+            
+            africanInvestments.forEach(investment => {
+                const card = document.createElement('div');
+                card.className = 'gradient-card rounded-2xl border border-border/50 overflow-hidden card-hover fade-in';
+                card.innerHTML = `
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${investment.imageUrl}" alt="${investment.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center space-x-1">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i>
+                                <span>${investment.successRate}%</span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="text-xl font-bold text-primary-foreground mb-2 drop-shadow-lg">${investment.name}</h3>
+                            <div class="flex items-center space-x-2 text-primary-foreground/90 text-sm drop-shadow">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>${investment.location}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center space-x-2 text-muted-foreground text-xs">
+                                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    <span>Expected Income</span>
+                                </div>
+                                <p class="text-lg font-bold text-primary">${investment.expectedIncome}</p>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex items-center space-x-2 text-muted-foreground text-xs">
+                                    <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                                    <span>Total Value</span>
+                                </div>
+                                <p class="text-lg font-bold text-foreground">${investment.investmentAmount}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-muted-foreground">NFT Share Price</span>
+                                <span class="text-lg font-bold text-primary">${investment.nftPrice} HBAR</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="gradient-primary h-2 rounded-full transition-all duration-1000" style="width: ${Math.min(100, (investment.nftSupply / 3000) * 100)}%"></div>
+                            </div>
+                            <div class="flex justify-between text-xs text-muted-foreground mt-1">
+                                <span>${investment.nftSupply} shares</span>
+                                <span>${Math.floor((investment.nftSupply / 3000) * 100)}% allocated</span>
+                            </div>
+                        </div>
+
+                        <button 
+                            class="w-full py-3 gradient-primary text-white rounded-xl font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+                            onclick="openModal('${investment.id}')"
+                        >
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                            <span>View Details & Invest</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            lucide.createIcons();
+        }
+
+        // Open investment detail modal
+        function openModal(investmentId) {
+            if (!walletConnected) {
+                openWalletModal();
+                return;
+            }
+
+            const investment = africanInvestments.find(inv => inv.id === investmentId);
+            if (!investment) return;
+            
+            currentInvestment = investment;
+            
+            const modal = document.getElementById('investment-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="p-8 space-y-8">
+                    <!-- Header -->
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h2 class="text-3xl font-bold text-primary mb-2">${investment.name}</h2>
+                            <div class="flex items-center space-x-4 text-muted-foreground">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+                                    <span class="text-lg">${investment.location}</span>
+                                </div>
+                                <div class="flex items-center space-x-2 px-3 py-1 bg-secondary/10 border border-secondary/20 text-secondary rounded-full text-sm">
+                                    <i data-lucide="sparkles" class="w-3 h-3"></i>
+                                    <span>NFT Investment</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-muted transition-colors">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="relative h-80 rounded-2xl overflow-hidden">
+                        <img src="${investment.imageUrl}" alt="${investment.name}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-4 flex items-center space-x-2">
+                            <i data-lucide="info" class="w-5 h-5 text-primary"></i>
+                            <span>Property Overview</span>
+                        </h3>
+                        <p class="text-muted-foreground leading-relaxed text-lg">${investment.description}</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-muted/50 rounded-xl p-4 text-center">
+                            <div class="flex items-center justify-center space-x-2 text-muted-foreground mb-2">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                <span class="text-xs">Expected Income</span>
+                            </div>
+                            <p class="text-xl font-bold text-primary">${investment.expectedIncome}</p>
+                        </div>
+                        <div class="bg-muted/50 rounded-xl p-4 text-center">
+                            <div class="flex items-center justify-center space-x-2 text-muted-foreground mb-2">
+                                <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                                <span class="text-xs">Total Value</span>
+                            </div>
+                            <p class="text-xl font-bold text-foreground">${investment.investmentAmount}</p>
+                        </div>
+                        <div class="bg-muted/50 rounded-xl p-4 text-center">
+                            <div class="flex items-center justify-center space-x-2 text-muted-foreground mb-2">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span class="text-xs">Success Rate</span>
+                            </div>
+                            <p class="text-xl font-bold text-secondary">${investment.successRate}%</p>
+                        </div>
+                        <div class="bg-muted/50 rounded-xl p-4 text-center">
+                            <div class="flex items-center justify-center space-x-2 text-muted-foreground mb-2">
+                                <i data-lucide="package" class="w-4 h-4"></i>
+                                <span class="text-xs">NFT Shares</span>
+                            </div>
+                            <p class="text-xl font-bold text-foreground">${investment.nftSupply}</p>
+                        </div>
+                    </div>
+
+                    <!-- NFT Details -->
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
+                        <h3 class="font-semibold text-xl mb-4 flex items-center space-x-2">
+                            <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-primary"></i>
+                            <span>NFT Investment Details</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-muted-foreground">Share Price:</span>
+                                    <span class="font-bold text-primary text-lg">${investment.nftPrice} HBAR</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-muted-foreground">Symbol:</span>
+                                    <span class="font-bold">${investment.nftSymbol}</span>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-muted-foreground">Total Supply:</span>
+                                    <span class="font-bold">${investment.nftSupply} shares</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-muted-foreground">Your Balance:</span>
+                                    <span class="font-bold">${userBalance.toLocaleString()} HBAR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-4">
+                        <button 
+                            onclick="openPurchaseModal()"
+                            class="flex-1 py-4 gradient-primary text-white rounded-xl font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+                        >
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            <span class="text-lg">Purchase NFT Shares</span>
+                        </button>
+                        <button 
+                            onclick="closeModal()"
+                            class="py-4 px-8 border-2 border-border text-foreground rounded-xl font-semibold hover:bg-muted/50 transition-all duration-300"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('modal-open');
+            }, 10);
+            
+            lucide.createIcons();
+        }
+
+        // Close investment modal
+        function closeModal() {
+            const modal = document.getElementById('investment-modal');
+            modal.classList.remove('modal-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Open purchase modal
+        function openPurchaseModal() {
+            if (!currentInvestment) return;
+
+            const modal = document.getElementById('purchase-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="p-8 space-y-8">
+                    <div class="flex justify-between items-start">
+                        <h2 class="text-2xl font-bold text-primary">Purchase NFT Shares</h2>
+                        <button onclick="closePurchaseModal()" class="p-2 rounded-xl hover:bg-muted transition-colors">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                    <!-- NFT Preview -->
+                    <div class="nft-preview rounded-2xl p-8 text-center">
+                        <div class="w-32 h-32 mx-auto mb-6 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="mountain" class="w-16 h-16 text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">${currentInvestment.nftName}</h3>
+                        <p class="text-muted-foreground text-lg">${currentInvestment.nftSymbol}</p>
+                    </div>
+
+                    <!-- Purchase Form -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-semibold text-muted-foreground mb-4">
+                                Number of Shares to Purchase
+                            </label>
+                            <div class="flex items-center space-x-4">
+                                <button onclick="adjustShares(-1)" class="w-12 h-12 border-2 border-border rounded-xl flex items-center justify-center hover:border-primary hover:bg-primary/5 transition-colors">
+                                    <i data-lucide="minus" class="w-5 h-5"></i>
+                                </button>
+                                <input 
+                                    type="number" 
+                                    id="share-quantity" 
+                                    min="1" 
+                                    max="100"
+                                    value="1"
+                                    class="flex-1 p-4 border-2 border-border rounded-xl text-center text-2xl font-bold focus:ring-2 focus:ring-primary focus:border-transparent"
+                                >
+                                <button onclick="adjustShares(1)" class="w-12 h-12 border-2 border-border rounded-xl flex items-center justify-center hover:border-primary hover:bg-primary/5 transition-colors">
+                                    <i data-lucide="plus" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cost Breakdown -->
+                        <div class="bg-muted/30 rounded-2xl p-6 space-y-4">
+                            <h4 class="font-semibold text-lg mb-4">Transaction Summary</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-lg">
+                                    <span class="text-muted-foreground">Price per Share:</span>
+                                    <span class="font-bold text-primary">${currentInvestment.nftPrice} HBAR</span>
+                                </div>
+                                <div class="flex justify-between items-center text-lg">
+                                    <span class="text-muted-foreground">Your Balance:</span>
+                                    <span class="font-bold">${userBalance.toLocaleString()} HBAR</span>
+                                </div>
+                                <div class="h-px bg-border/50 my-4"></div>
+                                <div class="flex justify-between items-center text-xl">
+                                    <span class="text-muted-foreground">Total Cost:</span>
+                                    <span class="font-bold text-primary" id="total-cost">${currentInvestment.nftPrice} HBAR</span>
+                                </div>
+                                <div class="flex justify-between items-center text-lg">
+                                    <span class="text-muted-foreground">Remaining Balance:</span>
+                                    <span class="font-bold" id="remaining-balance">${(userBalance - currentInvestment.nftPrice).toLocaleString()} HBAR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Warning -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+                            <div class="flex items-start space-x-3">
+                                <i data-lucide="alert-triangle" class="w-6 h-6 text-yellow-600 mt-0.5"></i>
+                                <div class="text-yellow-800">
+                                    <p class="font-semibold mb-2">Hedera NFT Transaction</p>
+                                    <p class="text-sm">This will create a unique NFT on the Hedera network representing your land ownership share. The NFT metadata will include investment details, timestamp, and ownership percentage.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex space-x-4">
+                            <button 
+                                onclick="purchaseNFT()"
+                                class="flex-1 py-4 gradient-primary text-white rounded-xl font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+                                id="purchase-btn"
+                            >
+                                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                                <span class="text-lg">Confirm Purchase</span>
+                            </button>
+                            <button 
+                                onclick="closePurchaseModal()"
+                                class="py-4 px-8 border-2 border-border text-foreground rounded-xl font-semibold hover:bg-muted/50 transition-all duration-300"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Update totals when quantity changes
+            document.getElementById('share-quantity').addEventListener('input', updatePurchaseTotals);
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('modal-open');
+            }, 10);
+            
+            lucide.createIcons();
+            updatePurchaseTotals();
+        }
+
+        // Adjust share quantity
+        function adjustShares(change) {
+            const input = document.getElementById('share-quantity');
+            let value = parseInt(input.value) || 1;
+            value = Math.max(1, Math.min(100, value + change));
+            input.value = value;
+            updatePurchaseTotals();
+        }
+
+        // Update purchase totals
+        function updatePurchaseTotals() {
+            const quantity = parseInt(document.getElementById('share-quantity').value) || 1;
+            const totalCost = quantity * currentInvestment.nftPrice;
+            const remainingBalance = userBalance - totalCost;
+            
+            document.getElementById('total-cost').textContent = totalCost.toLocaleString() + ' HBAR';
+            document.getElementById('remaining-balance').textContent = remainingBalance.toLocaleString() + ' HBAR';
+            
+            const purchaseBtn = document.getElementById('purchase-btn');
+            if (remainingBalance < 0) {
+                purchaseBtn.disabled = true;
+                purchaseBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                purchaseBtn.disabled = false;
+                purchaseBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Close purchase modal
+        function closePurchaseModal() {
+            const modal = document.getElementById('purchase-modal');
+            modal.classList.remove('modal-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Purchase NFT function (simulated)
+        async function purchaseNFT() {
+            const quantity = parseInt(document.getElementById('share-quantity').value) || 1;
+            const totalCost = quantity * currentInvestment.nftPrice;
+
+            if (userBalance < totalCost) {
+                showNotification('Insufficient balance!', 'error');
+                return;
+            }
+
+            try {
+                const purchaseBtn = document.getElementById('purchase-btn');
+                purchaseBtn.innerHTML = '<i data-lucide="loader" class="w-5 h-5 mr-2 animate-spin"></i>Processing Transaction...';
+                purchaseBtn.disabled = true;
+
+                // Simulate transaction processing
+                await new Promise(resolve => setTimeout(resolve, 3000));
+
+                // Update user balance
+                userBalance -= totalCost;
+                document.getElementById('account-balance').textContent = userBalance.toLocaleString() + ' HBAR';
+
+                // Generate transaction ID
+                const transactionId = '0.0.' + Math.floor(100000000 + Math.random() * 900000000) + '@' + 
+                                    Math.floor(Date.now() / 1000000) + '.' + 
+                                    Math.floor(Math.random() + 1000);
+
+                // Show success
+                closePurchaseModal();
+                closeModal();
+                showTransactionSuccess(transactionId, quantity, totalCost);
+
+            } catch (error) {
+                console.error('Purchase failed:', error);
+                showNotification('Purchase failed: ' + error.message, 'error');
+                
+                const purchaseBtn = document.getElementById('purchase-btn');
+                purchaseBtn.innerHTML = '<i data-lucide="shopping-cart" class="w-5 h-5 mr-2"></i>Confirm Purchase';
+                purchaseBtn.disabled = false;
+            }
+        }
+
+        // Show transaction success
+        function showTransactionSuccess(transactionId, quantity, totalCost) {
+            const modal = document.getElementById('purchase-modal');
+            const modalContent = modal.querySelector('.modal-content');
+            
+            modalContent.innerHTML = `
+                <div class="p-8 space-y-8 text-center">
+                    <div class="w-20 h-20 mx-auto bg-green-100 rounded-2xl flex items-center justify-center">
+                        <i data-lucide="check" class="w-10 h-10 text-green-600"></i>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-3xl font-bold text-green-600 mb-4">Purchase Successful!</h2>
+                        <p class="text-muted-foreground text-lg">Your NFT land shares have been minted on the Hedera network</p>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-2xl p-6 space-y-4">
+                        <h4 class="font-semibold text-green-800 text-lg">Transaction Details</h4>
+                        <div class="space-y-3 text-left">
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-700">Transaction ID:</span>
+                                <span class="font-mono text-xs text-green-900">${transactionId}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-700">Shares Purchased:</span>
+                                <span class="font-bold text-green-900">${quantity}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-700">Total Amount:</span>
+                                <span class="font-bold text-green-900">${totalCost.toLocaleString()} HBAR</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-green-700">NFT Symbol:</span>
+                                <span class="font-bold text-green-900">${currentInvestment.nftSymbol}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="package" class="w-6 h-6 text-blue-600"></i>
+                            <div class="text-left">
+                                <p class="font-semibold text-blue-800 mb-1">NFT Created Successfully</p>
+                                <p class="text-sm text-blue-700">Your NFT has been transferred to your wallet. You can view it under the 'Collectibles' tab in your wallet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="closePurchaseModal()"
+                        class="w-full py-4 gradient-primary text-white rounded-xl font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105"
+                    >
+                        View My Portfolio
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('modal-open');
+            }, 10);
+            
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
